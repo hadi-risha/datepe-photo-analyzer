@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: datepe-photo-analyzer
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/rubric
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: VISION_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false
