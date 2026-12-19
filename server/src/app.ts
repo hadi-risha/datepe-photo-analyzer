@@ -14,7 +14,7 @@ export function createApp(provider: VisionProvider) {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1); // behind the host's proxy, so rate limiting sees the real client IP
-  app.use(helmet());
+  app.use(helmet({ contentSecurityPolicy: { directives: { ...helmet.contentSecurityPolicy.getDefaultDirectives(), 'img-src': ["'self'", 'data:', 'blob:'] } } }));
   app.use(cors({ origin: config.CLIENT_ORIGIN }));
   app.use('/api', rateLimit({ windowMs: 60_000, limit: 20, standardHeaders: true, legacyHeaders: false, message: { error: { code: 'RATE_LIMITED', message: 'Too many requests. Please wait a minute and try again.' } } }));
   app.use('/api', analyzeRouter(provider));
